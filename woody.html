@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kokoa Fragrance</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+    crossorigin="anonymous"></script>
+</head>
+<style>
+  /* Navbar Hover Effects */
+
+  /* Remove Bootstrap's default icon */
+  .navbar-toggler-icon {
+    display: none;
+  }
+
+  /* Custom Toggler Styles */
+  .custom-toggler {
+    border: none;
+    background: transparent;
+    outline: none;
+    padding: 5px;
+  }
+
+  .custom-toggler .toggler-icon {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background-color: #333;
+    /* Dark for light navbar */
+    margin: 6px auto;
+    border-radius: 2px;
+    transition: all 0.3s ease-in-out;
+  }
+
+  /* When toggler is active (expanded), animate into "X" */
+  .custom-toggler[aria-expanded="true"] .toggler-icon:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .custom-toggler[aria-expanded="true"] .toggler-icon:nth-child(2) {
+    opacity: 0;
+  }
+
+  .custom-toggler[aria-expanded="true"] .toggler-icon:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+  }
+
+
+  .navbar-nav .nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+
+  .navbar-nav .nav-link:hover {
+    color: #0d6efd;
+  }
+
+  /* Mega Menu */
+  .dropdown-menu {
+    top: 100%;
+    left: 0;
+    border-radius: 10px;
+  }
+
+  .dropdown-item {
+    padding: 5px 0;
+  }
+
+  .dropdown-item:hover {
+    color: #0d6efd;
+    background: transparent;
+  }
+
+  /* Search Input */
+  .search-input {
+    max-width: 200px;
+    border-radius: 50px;
+  }
+
+  .cart-item-img {
+    width: 60px;
+    /* or 80px if you want bigger */
+    height: 60px;
+    object-fit: contain;
+    /* keeps aspect ratio */
+    border-radius: 6px;
+    background: #f9f9f9;
+    /* light background behind transparent images */
+    padding: 3px;
+  }
+
+  /* Optional: make the table look cleaner */
+  #cart-items table {
+    vertical-align: middle;
+  }
+
+  #cart-items td {
+    vertical-align: middle;
+  }
+
+  .product-card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .product-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .product-card img {
+    height: 220px;
+    /* ✅ fixes image size */
+    width: 100%;
+    object-fit: contain;
+    /* ✅ keeps aspect ratio */
+    background: #f8f8f8;
+    /* light background for images */
+    padding: 10px;
+  }
+
+  .product-card .card-body {
+    text-align: center;
+    padding: 15px;
+  }
+
+  .product-card .card-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    height: 50px;
+    /* ✅ keeps titles uniform height */
+    overflow: hidden;
+  }
+
+  .product-card .card-text {
+    font-size: 15px;
+    font-weight: bold;
+    color: #007bff;
+    margin-bottom: 12px;
+  }
+
+  .product-card .btn {
+    border-radius: 20px;
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+
+  #promo {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+      url("fragr1.jpg") no-repeat center center;
+    padding: 40px 20px;
+    height: 50vh;
+    background-size: cover;
+    background-attachment: fixed;
+  }
+
+  #promo h2 {
+    color: #fff;
+    font-size: 3rem;
+  }
+
+  #promo p {
+    color: #fff;
+    font-size: 1.2rem;
+  }
+
+  .footer {
+    background: #222;
+    color: #ddd;
+    padding: 40px 0 20px;
+    font-size: 14px;
+  }
+
+  .footer h5 {
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .footer a {
+    color: #bbb;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer a:hover {
+    color: #fff;
+  }
+
+  .footer .social-icons a {
+    display: inline-block;
+    margin: 0 8px;
+    font-size: 18px;
+    color: #bbb;
+    transition: color 0.3s;
+  }
+
+  .footer .social-icons a:hover {
+    color: #007bff;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid #444;
+    margin-top: 30px;
+    padding-top: 15px;
+    text-align: center;
+    font-size: 13px;
+    color: #aaa;
+  }
+</style>
+
+<body>
+  <!----- Navbar Start ----->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+      <!-- Logo -->
+      <a class="navbar-brand fw-bold fs-4" href="#">Kokoa <span class="text-primary">Fragrance</span></a>
+
+      <!-- Mobile Toggle -->
+      <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="toggler-icon"></span>
+        <span class="toggler-icon"></span>
+        <span class="toggler-icon"></span>
+      </button>
+
+
+      <!-- Menu -->
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <!-- Perfume Dropdown (Mega Menu) -->
+          <li class="nav-item dropdown position-static">
+            <a class="nav-link dropdown-toggle" href="#" id="perfumeDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">Perfume</a>
+            <div class="dropdown-menu w-100 p-4 shadow border-0" aria-labelledby="perfumeDropdown">
+              <div class="row">
+                <div class="col-md-3">
+                  <h6 class="fw-bold">For Men</h6>
+                  <a class="dropdown-item" href="#">Woody</a>
+                  <a class="dropdown-item" href="#">Spicy</a>
+                  <a class="dropdown-item" href="#">Fresh</a>
+                </div>
+                <div class="col-md-3">
+                  <h6 class="fw-bold">For Women</h6>
+                  <a class="dropdown-item" href="#">Floral</a>
+                  <a class="dropdown-item" href="#">Sweet</a>
+                  <a class="dropdown-item" href="#">Romantic</a>
+                </div>
+                <div class="col-md-3">
+                  <h6 class="fw-bold">Unisex</h6>
+                  <a class="dropdown-item" href="#">Citrus</a>
+                  <a class="dropdown-item" href="#">Aromatic</a>
+                  <a class="dropdown-item" href="#">Oriental</a>
+                </div>
+                <div class="col-md-3">
+                  <img src="delina_exclusif.jpg" alt="Perfume Banner" class="img-fluid rounded shadow-sm" width="120"
+                    height="100">
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Skincare Dropdown -->
+          <li class="nav-item dropdown position-static">
+            <a class="nav-link dropdown-toggle" href="#" id="skincareDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">Skincare</a>
+            <div class="dropdown-menu w-100 p-4 shadow border-0" aria-labelledby="skincareDropdown">
+              <div class="row">
+                <div class="col-md-4">
+                  <h6 class="fw-bold">Cleansers</h6>
+                  <a class="dropdown-item" href="#">Face Wash</a>
+                  <a class="dropdown-item" href="#">Toners</a>
+                </div>
+                <div class="col-md-4">
+                  <h6 class="fw-bold">Moisturizers</h6>
+                  <a class="dropdown-item" href="#">Day Cream</a>
+                  <a class="dropdown-item" href="#">Night Cream</a>
+                </div>
+                <div class="col-md-4">
+                  <h6 class="fw-bold">Treatments</h6>
+                  <a class="dropdown-item" href="#">Serums</a>
+                  <a class="dropdown-item" href="#">Masks</a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <!-- Normal Links -->
+          <li class="nav-item"><a class="nav-link" href="#">Makeup</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Blog</a></li>
+        </ul>
+
+        <!-- Search + Cart -->
+        <div class="d-flex align-items-center gap-2">
+          <input class="form-control search-input rounded-pill px-3" id="search" placeholder="Search products..." />
+          <button class="btn btn-primary rounded-pill px-3" id="open-cart-btn" data-bs-toggle="modal"
+            data-bs-target="#cartModal">
+            <i class="bi bi-bag"></i> Cart (<span id="cart-count">0</span>)
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <!----- Navbar End ----->
+ 
+    <div class="container py-5">
+    <h1 class="text-center mb-4">Woody Male Fragrance</h1>
+    <div class="row g-4">
+
+      <!-- Product 1 -->
+      <div class="col-md-3 col-sm-6">
+        <div class="product-card">
+          <img src="breedwoody.webp" class="product-img w-100" alt="Wood Chair">
+          <div class="p-3">
+            <h5 class="fw-bold">Breed Woody Oud EDP 100ml Exquisite Fragrance</h5>
+            <p class="text-muted">Classic Men perfume</p>
+            <p class="fw-bold text-success">&#8358;50,000.00</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="col-md-3 col-sm-6">
+        <div class="product-card">
+          <img src="bluewood.jpg" class="product-img w-100" alt="Wood Table">
+          <div class="p-3">
+            <h5 class="fw-bold">Monte Cameron Blue Wood EDP 100ml</h5>
+            <p class="text-muted">Classic Men perfume</p>
+            <p class="fw-bold text-success">&#8358;43,000.00</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="col-md-3 col-sm-6">
+        <div class="product-card">
+          <img src="ramzlattafa.jpg" class="product-img w-100" alt="Wood Shelf">
+          <div class="p-3">
+            <h5 class="fw-bold">Lattafa Ramz Eau De Parfum</h5>
+            <p class="text-muted">Classic Men perfume</p>
+            <p class="fw-bold text-success">&#8358;20,999.00</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="col-md-3 col-sm-6">
+        <div class="product-card">
+          <img src="oudwood.jpg" class="product-img w-100" alt="Wood Bed">
+          <div class="p-3">
+            <h5 class="fw-bold">Oud Wood Intense Perfume</h5>
+            <p class="text-muted">Classic Men perfume</p>
+            <p class="fw-bold text-success">&#8358;25,000.00</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer section Start -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+
+        <!-- About Section -->
+        <div class="col-md-3 col-sm-6 mb-4">
+          <h5>About Us</h5>
+          <p>
+            We provide top-quality perfumes, beauty, and skincare products at the best prices.
+            Your satisfaction is our priority.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-md-3 col-sm-6 mb-4">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Support -->
+        <div class="col-md-3 col-sm-6 mb-4">
+          <h5>Customer Support</h5>
+          <ul class="list-unstyled">
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="#">Returns & Refunds</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="col-md-3 col-sm-6 mb-4">
+          <h5>Contact Us</h5>
+          <p><i class="bi bi-geo-alt"></i> Lagos, Nigeria</p>
+          <p><i class="bi bi-telephone"></i> +234 123 456 789</p>
+          <p><i class="bi bi-envelope"></i> support@kokoafragrance.com</p>
+
+          <!-- Social Media -->
+          <div class="social-icons mt-3">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        &copy; 2025 kokoafragrance. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Footer section Ends -->
+
+
+
+  <!-- Cart Modal -->
+  <div class="modal fade" id="cartModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Your Cart</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="cart-items">
+          <p>Your cart is empty.</p>
+        </div>
+        <div class="modal-footer">
+          <h5 class="me-auto">Total: <span id="cart-total">₦0.00</span></h5>
+          <button class="btn btn-success" data-bs-toggle="modal"
+            data-bs-target="#exampleModalCheckout">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal Starts-->
+  <!-- Modal -->
+  <div class="modal fade" id="exampleModalCheckout" tabindex="-1" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Checkout</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          ✅ Thank you for checking out! <br>
+          Your product will be shipped as soon as payment is made.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Proceed to Payment</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Checkout Modal Ends-->
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const cartCountElement = document.getElementById("cart-count");
+    const addToCartButtons = document.querySelectorAll(".add-to-cart");
+    const cartItemsContainer = document.getElementById("cart-items");
+    const cartTotalElement = document.getElementById("cart-total");
+
+    function updateCartCount() {
+      cartCountElement.innerText = cart.length;
+    }
+
+    function saveCart() {
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1); // remove 1 item at index
+      saveCart();
+      updateCartCount();
+      renderCart();
+    }
+
+    function renderCart() {
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = "<p>Your cart is empty.</p>";
+        cartTotalElement.innerText = "₦0.00";
+        return;
+      }
+
+      let total = 0;
+      let html = `
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Remove</th>
+          </tr>
+        </thead>
+        <tbody>
+    `;
+
+      cart.forEach((item, index) => {
+        html += `
+        <tr>
+          <td><img src="${item.imageSrc}" class="cart-item-img"></td>
+          <td>${item.title}</td>
+          <td>${item.price}</td>
+          <td><button class="btn btn-sm btn-danger remove-item" data-index="${index}">X</button></td>
+        </tr>
+      `;
+
+        let cleanPrice = item.price.replace(/[₦,]/g, "").replace("NGN", "").trim();
+        total += parseFloat(cleanPrice) || 0;
+      });
+
+      html += "</tbody></table>";
+      cartItemsContainer.innerHTML = html;
+
+      // Attach remove button listeners
+      document.querySelectorAll(".remove-item").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          let index = this.getAttribute("data-index");
+          removeFromCart(index);
+        });
+      });
+
+      // Show formatted total
+      cartTotalElement.innerText = `₦${total.toLocaleString()}.00`;
+    }
+
+    addToCartButtons.forEach((button) => {
+      button.addEventListener("click", function () {
+        const productCard = this.closest(".card");
+        const title = productCard.querySelector(".card-title").innerText;
+        const price = productCard.querySelector(".card-text").innerText;
+        const imageSrc = productCard.querySelector(".card-img-top").src;
+
+        const product = { title, price, imageSrc };
+        cart.push(product);
+
+        saveCart();
+        updateCartCount();
+        alert(`${title} added to cart`);
+      });
+    });
+
+    document.getElementById("open-cart-btn").addEventListener("click", renderCart);
+
+    updateCartCount();
+  </script>
+
+
+  <script>
+    const searchInput = document.getElementById("search");
+    const productCards = document.querySelectorAll(".product-card");
+
+    searchInput.addEventListener("keyup", function () {
+      const query = searchInput.value.toLowerCase();
+
+      productCards.forEach(card => {
+        const title = card.querySelector(".card-title").innerText.toLowerCase();
+
+        if (title.includes(query)) {
+          card.style.display = "block"; // show
+        } else {
+          card.style.display = "none"; // hide
+        }
+      });
+    });
+  </script>
+
+
+
+</body>
+
+</html>
